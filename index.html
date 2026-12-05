@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Студия красивых волос Аллы Морозовой</title>
+  <style>
+    :root {
+      --bg: #fcfbf8;
+      --bg-soft: #f4f5ef;
+      --card: #ffffff;
+      --text: #1f2620;
+      --muted: #6c776c;
+      --sage: #7a9b76;
+      --sage-hover: #678763;
+      --sage-soft: #edf3ea;
+      --sage-border: #d4dfd0;
+      --border: #e4e8e0;
+      --shadow: 0 8px 24px rgba(45, 62, 43, 0.05);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(252, 251, 248, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #14362c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--sage-hover); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--sage);
+      color: #ffffff;
+      border: 1px solid var(--sage);
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(122, 155, 118, 0.25);
+    }
+
+    .btn:hover {
+      background: var(--sage-hover);
+      border-color: var(--sage-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    .btn-soft {
+      background: var(--sage-soft);
+      color: #466143;
+      border: 1px solid var(--sage-border);
+      box-shadow: none;
+    }
+
+    .btn-soft:hover {
+      background: #dfe8db;
+      color: #354b32;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 36px;
+      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-soft);
+      color: #466143;
+      border: 1px solid var(--sage-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 5vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+      max-width: 480px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-caption {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 38px 0; }
+
+    .section-soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* Services Overview */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .overview-card:hover {
+      border-color: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    .overview-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+    .overview-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+    .overview-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+      color: #4c6b48;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-card.wide { grid-column: span 3; }
+    .photo-card.third { grid-column: span 2; }
+
+    .photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      background: var(--sage-soft);
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #466143;
+    }
+
+    .photo-caption {
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .review-author { font-weight: 700; font-size: 14px; }
+    .review-date { font-size: 11.5px; color: var(--muted); }
+    .stars { color: #d89b28; font-size: 13px; letter-spacing: 1px; }
+    .review-text { font-size: 13.5px; color: #3d473d; line-height: 1.48; }
+
+    /* Compact Info Bar */
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .info-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .info-tag {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 12.5px;
+    }
+
+    footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: center;
+    }
+
+    /* ===== ANIMATED BOOKING MODAL / BOTTOM SHEET ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 29, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 20px 24px;
+      box-shadow: 0 24px 60px rgba(24, 34, 25, 0.22);
+      transform: translateY(18px) scale(0.96);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-handle {
+      display: none;
+      width: 42px;
+      height: 4px;
+      background: #cfd6cd;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal h3 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .close-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sage-soft);
+      color: var(--text);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .close-circle:hover {
+      background: #dfe8db;
+      transform: rotate(90deg);
+    }
+
+    /* Accordion Cards (like mockup) */
+    .acc-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .acc-card {
+      background: var(--card);
+      border: 1px solid #d7ded4;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .acc-card.master-card {
+      background: var(--sage-soft);
+      border-color: var(--sage-border);
+    }
+
+    .acc-card.expanded {
+      border-color: var(--sage);
+      box-shadow: 0 6px 18px rgba(122, 155, 118, 0.12);
+    }
+
+    .acc-head {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    .acc-label {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .acc-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .acc-hint {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .avatar-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #d7e3d3;
+      color: #365033;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chevron {
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
+    }
+
+    .acc-card.expanded .chevron {
+      transform: rotate(180deg);
+      color: var(--sage-hover);
+    }
+
+    /* Smooth accordion body */
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .acc-card.expanded .acc-body {
+      grid-template-rows: 1fr;
+    }
+
+    .acc-inner {
+      overflow: hidden;
+    }
+
+    .acc-content {
+      padding: 4px 14px 14px;
+      border-top: 1px solid rgba(212, 223, 208, 0.6);
+    }
+
+    .option-list {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+    }
+
+    .opt-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .opt-row:hover { background: var(--bg-soft); }
+    .opt-row.selected { background: var(--sage-soft); font-weight: 600; }
+
+    .opt-title { font-size: 13.5px; }
+    .opt-sub { font-size: 11.5px; color: var(--muted); }
+    .opt-price { font-size: 13px; font-weight: 700; color: #466143; white-space: nowrap; }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 10px;
+    }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chip.selected {
+      background: var(--sage);
+      color: #ffffff;
+      border-color: var(--sage);
+    }
+
+    /* Inputs */
+    .form-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .form-fields input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #d7ded4;
+      border-radius: 14px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-fields input:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(122, 155, 118, 0.16);
+    }
+
+    .submit-btn {
+      width: 100%;
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 24px 0 30px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .hero .btn { width: 100%; }
+      .hero-card img { height: 220px; }
+      section { padding: 30px 0; }
+      .overview-grid { grid-template-columns: 1fr; gap: 12px; }
+
+      .gallery-grid,
+      .reviews-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+
+      .gallery-grid::-webkit-scrollbar,
+      .reviews-grid::-webkit-scrollbar { display: none; }
+
+      .photo-card,
+      .review-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+      }
+
+      .photo-wrap { height: 200px; }
+      .info-bar { flex-direction: column; align-items: stretch; }
+      .info-bar .btn { width: 100%; }
+
+      /* Mobile Bottom Sheet slide-up animation */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal {
+        max-width: 100%;
+        border-radius: 26px 26px 0 0;
+        padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+        max-height: 92vh;
+        transform: translateY(100%);
+        transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .modal-backdrop.open .modal {
+        transform: translateY(0);
+      }
+
+      .sheet-handle { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-logo">
+          <img src="photos/logo.png" alt="AM"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;color:#e6dfc8;font-weight:700;&quot;>AM</span>';" />
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Студия красивых волос</div>
+          <div class="brand-sub">Аллы Морозовой · 4.6 ★</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#gallery">Фото</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <button class="btn btn-sm" onclick="openBooking()">Записаться</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">★ 4.6 на Яндекс Картах · Консультация 0 ₽</div>
+          <h1>Бережное наращивание, окрашивание и уход за волосами</h1>
+          <p>
+            Уютная студия в Апрелевке. Выберите услугу, мастера и свободное окно за пару нажатий.
+          </p>
+          <button class="btn" onclick="openBooking()">Выбрать услугу и время</button>
+        </div>
+
+        <div class="hero-card">
+          <img src="photos/hair-result.png" alt="Результат работы студии"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="photo-fallback" style="height: 220px; position: static;">
+            Файл: <b>photos/hair-result.png</b>
+          </div>
+          <div class="hero-card-caption">
+            <span>Результат работы мастеров</span>
+            <strong style="color: #466143;">Апрелевка</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Направления</h2>
+          <button class="btn btn-sm btn-soft" onclick="openBooking()">Весь прайс →</button>
+        </div>
+
+        <div class="overview-grid">
+          <div class="overview-card" onclick="openBooking('ext')">
+            <div>
+              <div class="overview-title">Наращивание и коррекция</div>
+              <div class="overview-desc">Капсульное наращивание, коррекция, подготовка среза. Тест-прядь бесплатно.</div>
+            </div>
+            <div class="overview-footer">
+              <span>от 6 000 ₽</span>
+              <span>Выбрать →</span>
+            </div>
+          </div>
+
+          <div class="overview-card" onclick="openBooking('air')">
+            <div>
+              <div class="overview-title">Окрашивание и блонд</div>
+              <div class="overview-desc">Airtouch, Shatush, блондирование, мелирование, выход из чёрного, тонирование.</div>
+            </div>
+            <div class="overview-footer">
+              <span>от 3 000 ₽</span>
+              <span>Выбрать →</span>
+            </div>
+          </div>
+
+          <div class="overview-card" onclick="openBooking('cut')">
+            <div>
+              <div class="overview-title">Стрижки, завивка и уход</div>
+              <div class="overview-desc">Стрижки на любую длину, химическая завивка и бережное восстановление в мойке.</div>
+            </div>
+            <div class="overview-footer">
+              <span>от 1 800 ₽</span>
+              <span>Выбрать →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section-soft">
+      <div class="container">
+        <div class="section-head">
+          <h2>Студия и работы</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="photo-card wide">
+            <div class="photo-wrap">
+              <img src="photos/salon-chair.jpg" alt="Зал студии"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback">photos/salon-chair.jpg</div>
+            </div>
+            <div class="photo-caption">Зал и рабочее место</div>
+          </div>
+
+          <div class="photo-card wide">
+            <div class="photo-wrap">
+              <img src="photos/studio-exterior.jpg" alt="Вход в студию"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback">photos/studio-exterior.jpg</div>
+            </div>
+            <div class="photo-caption">Вход в студию и парковка</div>
+          </div>
+
+          <div class="photo-card third">
+            <div class="photo-wrap">
+              <img src="photos/wash-1.jpg" alt="Уход в мойке"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback">photos/wash-1.jpg</div>
+            </div>
+            <div class="photo-caption">Тонирование в мойке</div>
+          </div>
+
+          <div class="photo-card third">
+            <div class="photo-wrap">
+              <img src="photos/wash-2.jpg" alt="Восстановление"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback">photos/wash-2.jpg</div>
+            </div>
+            <div class="photo-caption">Бережный уход</div>
+          </div>
+
+          <div class="photo-card third">
+            <div class="photo-wrap">
+              <img src="photos/hair-result.png" alt="Результат"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback">photos/hair-result.png</div>
+            </div>
+            <div class="photo-caption">Готовый результат</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Отзывы клиентов</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-author">Елизавета Б</span>
+              <span class="review-date">31 июля</span>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">
+              Приезжаю к Алле уже не первый раз на наращивание и окрашивание: капсулы маленькие и комфортные, результат максимально естественный. В студии уютно и чисто!
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-author">Ольга И.</span>
+              <span class="review-date">22 июня</span>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">
+              Огромная благодарность Алле за профессионализм. С первых минут поняла, какой результат нужен, помогла выбрать идеальный срез. Капсулы гладкие и безопасные.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-author">Яна М.</span>
+              <span class="review-date">8 апреля</span>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">
+              Прекрасное место и замечательные мастера. Сервис на высшем уровне! Мастер Алла сделала крутое наращивание, великолепно подобрала волосы, причёску и окрашивание.
+            </p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-author">Муминова Людмила</span>
+              <span class="review-date">9 мая</span>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">
+              Посетила салон впервые накануне юбилея. Мастер Марина помогла подобрать стрижку, цвет и тон волос к лицу и дала много рекомендаций по уходу.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section-soft">
+      <div class="container">
+        <div class="info-bar">
+          <div>
+            <strong>Студия красивых волос Аллы Морозовой</strong>
+            <div style="color: var(--muted); margin-top: 3px;">Апрелевка · рядом с ул. Ленина и ул. Февральская</div>
+          </div>
+
+          <div class="info-tags">
+            <span class="info-tag">Wi-Fi</span>
+            <span class="info-tag">Парковка</span>
+            <span class="info-tag">Велопарковка</span>
+            <span class="info-tag">С собаками до 35 см</span>
+          </div>
+
+          <button class="btn btn-sm" onclick="openBooking()">Записаться онлайн</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © Студия красивых волос Аллы Морозовой · Апрелевка
+    </div>
+  </footer>
+
+  <!-- Booking Modal / Bottom Sheet -->
+  <div class="modal-backdrop" id="bookingModal" onclick="if(event.target===this) closeBooking()">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-header">
+        <h3>Онлайн-запись</h3>
+        <button type="button" class="close-circle" onclick="closeBooking()" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="acc-stack">
+        <!-- 1. Service Card -->
+        <div class="acc-card" id="accService">
+          <button type="button" class="acc-head" onclick="toggleAcc('accService')">
+            <div>
+              <div class="acc-label">Услуга</div>
+              <div class="acc-value" id="selServiceLabel">Стрижка волос — от 1 800 ₽</div>
+              <div class="acc-hint">Посмотреть другие</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="acc-content">
+                <div class="option-list" id="serviceList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Master Card -->
+        <div class="acc-card master-card" id="accMaster">
+          <button type="button" class="acc-head" onclick="toggleAcc('accMaster')">
+            <div>
+              <div class="acc-label">Мастер</div>
+              <div class="acc-value">
+                <span class="avatar-badge" id="selMasterAvatar">А</span>
+                <span id="selMasterLabel">Алла</span>
+              </div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="acc-content">
+                <div class="chips-wrap" id="masterChips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Date & Time Card -->
+        <div class="acc-card" id="accTime">
+          <button type="button" class="acc-head" onclick="toggleAcc('accTime')">
+            <div>
+              <div class="acc-label">Дата и время</div>
+              <div class="acc-value" id="selTimeLabel">Завтра, 10:00</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="acc-body">
+            <div class="acc-inner">
+              <div class="acc-content">
+                <div class="chips-wrap" id="dayChips"></div>
+                <div class="chips-wrap" id="timeChips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="submitBooking(event)">
+        <div class="form-fields">
+          <input type="text" id="bName" placeholder="Ваше имя" required />
+          <input type="text" id="bPhone" placeholder="Телефон или Telegram" required />
+        </div>
+        <button type="submit" class="btn submit-btn">Подтвердить запись</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const services = [
+      { id: "cut", name: "Стрижка волос", price: "1 800 – 2 500 ₽", note: "Короткие 1800 · Средние 2300 · Длинные 2500" },
+      { id: "ext", name: "Наращивание волос", price: "от 6 000 ₽", note: "Консультация и тест-прядь бесплатно" },
+      { id: "corr", name: "Коррекция волос", price: "8 000 ₽", note: "Снятие, капсуляция и установка" },
+      { id: "caps", name: "Капсуляция волос", price: "15 ₽ / прядь", note: "Подготовка вашего среза" },
+      { id: "black", name: "Выход из чёрного", price: "10 000 ₽", note: "Удаление пигмента, тонирование, уход" },
+      { id: "perm", name: "Хим. завивка", price: "3 000 ₽", note: "Стойкий объём и завиток" },
+      { id: "blond", name: "Блондирование", price: "7 500 – 15 000 ₽", note: "Короткие 7500 · Средние 9000 · Длинные 14000" },
+      { id: "air", name: "Контуринг Airtouch / Shatush", price: "10 000 – 13 000 ₽", note: "Средние 10000 · Длинные 11000 · Оч. длинные 13000" },
+      { id: "meli", name: "Мелирование", price: "6 000 – 11 000 ₽", note: "Короткие 6000 · Средние 8000 · Длинные 10000" },
+      { id: "tone1", name: "Окрашивание в один тон", price: "3 700 – 5 500 ₽", note: "Короткие 3700 · Средние 4500 · Длинные 5000" },
+      { id: "roots", name: "Окрашивание корней", price: "3 000 ₽", note: "До 2 см" },
+      { id: "wash-tone", name: "Тонирование в мойке", price: "3 400 – 5 500 ₽", note: "Короткие 3400 · Средние 4500 · Длинные 5000" }
+    ];
+
+    const masters = [
+      { name: "Алла", days: { "Завтра": ["10:00", "15:00", "17:00"], "Суббота": ["14:00", "18:00"], "Воскресенье": ["11:00", "14:30"] } },
+      { name: "Анастасия", days: { "Завтра": ["11:00", "14:00", "16:30"], "Суббота": ["11:30", "15:00"] } },
+      { name: "Марина", days: { "Завтра": ["10:30", "15:00"], "Суббота": ["10:00", "13:00", "16:00"], "Воскресенье": ["12:00", "17:30"] } }
+    ];
+
+    let selService = services[0].id;
+    let selMaster = masters[0].name;
+    let selDay = Object.keys(masters[0].days)[0];
+    let selTime = masters[0].days[selDay][0];
+
+    function toggleAcc(id) {
+      ["accService", "accMaster", "accTime"].forEach(accId => {
+        const el = document.getElementById(accId);
+        if (accId === id) {
+          el.classList.toggle("expanded");
+        } else {
+          el.classList.remove("expanded");
+        }
+      });
+    }
+
+    function closeAllAcc() {
+      ["accService", "accMaster", "accTime"].forEach(id => {
+        document.getElementById(id).classList.remove("expanded");
+      });
+    }
+
+    function renderModal() {
+      const srv = services.find(s => s.id === selService) || services[0];
+      document.getElementById("selServiceLabel").textContent = `${srv.name} — ${srv.price}`;
+
+      document.getElementById("serviceList").innerHTML = services.map(s => `
+        <div class="opt-row ${s.id === selService ? "selected" : ""}" onclick="pickService('${s.id}')">
+          <div>
+            <div class="opt-title">${s.name}</div>
+            <div class="opt-sub">${s.note}</div>
+          </div>
+          <div class="opt-price">${s.price}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("selMasterLabel").textContent = selMaster;
+      document.getElementById("selMasterAvatar").textContent = selMaster[0];
+
+      document.getElementById("masterChips").innerHTML = masters.map(m => `
+        <button type="button" class="chip ${m.name === selMaster ? "selected" : ""}" onclick="pickMaster('${m.name}')">${m.name}</button>
+      `).join("");
+
+      const mObj = masters.find(m => m.name === selMaster) || masters[0];
+      const days = Object.keys(mObj.days);
+      if (!days.includes(selDay)) selDay = days[0];
+
+      const times = mObj.days[selDay] || [];
+      if (!times.includes(selTime)) selTime = times[0] || "";
+
+      document.getElementById("selTimeLabel").textContent = `${selDay}, ${selTime}`;
+
+      document.getElementById("dayChips").innerHTML = days.map(d => `
+        <button type="button" class="chip ${d === selDay ? "selected" : ""}" onclick="pickDay('${d}')">${d}</button>
+      `).join("");
+
+      document.getElementById("timeChips").innerHTML = times.map(t => `
+        <button type="button" class="chip ${t === selTime ? "selected" : ""}" onclick="pickTime('${t}')">${t}</button>
+      `).join("");
+    }
+
+    function pickService(id) {
+      selService = id;
+      renderModal();
+      closeAllAcc();
+    }
+
+    function pickMaster(name) {
+      selMaster = name;
+      renderModal();
+      closeAllAcc();
+    }
+
+    function pickDay(day) {
+      selDay = day;
+      renderModal();
+    }
+
+    function pickTime(time) {
+      selTime = time;
+      renderModal();
+      closeAllAcc();
+    }
+
+    function openBooking(serviceId = null) {
+      if (serviceId) selService = serviceId;
+      closeAllAcc();
+      renderModal();
+      document.getElementById("bookingModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeBooking() {
+      document.getElementById("bookingModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("bName").value;
+      const srv = services.find(s => s.id === selService);
+      alert(`Заявка принята!\n${name}, ждём вас: ${selDay} в ${selTime}\nМастер: ${selMaster}\nУслуга: ${srv.name} (${srv.price})`);
+      closeBooking();
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
